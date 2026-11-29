@@ -536,6 +536,11 @@ class Addin:
                     asset.replace(path.parent / asset.name)
             staged.replace(path)
         self.ui.statusMessage = f"Saved {path.name}."
+        try:
+            platform_apps.open_folder(path.parent)
+        except Exception:
+            self.app.log(traceback.format_exc())
+            self.ui.statusMessage = f"Saved {path}. Could not open the folder."
 
     def check_selection(self, document, entities):
         if self.app.activeDocument != document or any(not entity.isValid for entity in entities):

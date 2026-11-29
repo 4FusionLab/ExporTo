@@ -133,9 +133,13 @@ class ExportTests(unittest.TestCase):
     def test_save_cancel_does_not_write(self):
         dialog = self.addin.ui.createFileDialog.return_value
         dialog.showSave.return_value = 0
-        with patch.object(exporto, "export_selection") as export:
+        with (
+            patch.object(exporto, "export_selection") as export,
+            patch.object(exporto.platform_apps, "open_folder") as open_folder,
+        ):
             self.addin.save_file("dxf", self.document, self.design, (), "Sketch")
         export.assert_not_called()
+        open_folder.assert_not_called()
         self.assertEqual(dialog.initialFilename, "Sketch.dxf")
 
     def test_obj_save_keeps_material_file(self):
@@ -149,8 +153,12 @@ class ExportTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "model.obj"
             dialog.filename = str(path)
-            with patch.object(exporto, "export_selection", side_effect=write_obj):
+            with (
+                patch.object(exporto, "export_selection", side_effect=write_obj),
+                patch.object(exporto.platform_apps, "open_folder") as open_folder,
+            ):
                 self.addin.save_file("obj", self.document, self.design, (), "model")
+            open_folder.assert_called_once_with(path.parent)
             self.assertEqual(path.read_text(encoding="utf-8"), "mtllib model.mtl\n")
             self.assertTrue(path.with_suffix(".mtl").is_file())
 
