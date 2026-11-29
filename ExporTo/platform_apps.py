@@ -412,6 +412,13 @@ def windows_file_arguments(template, path):
     return [*template, str(path)]
 
 
+def open_folder(folder):
+    if sys.platform == "darwin":
+        subprocess.run(["/usr/bin/open", str(folder)], check=True, capture_output=True, timeout=10)
+    elif sys.platform == "win32":
+        os.startfile(folder)
+
+
 def launch_app(app, path):
     if app.name == "Blender" and path.suffix.casefold() == ".stl":
         subprocess.Popen(
