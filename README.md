@@ -1,4 +1,6 @@
 <h1 align="center">ExporTo for Autodesk Fusion</h1>
+
+<p align="center"><img src="docs/assets/logo.png" width="104" alt="ExporTo logo"></p>
 <p align="center"><strong>Send models and sketches from Fusion to other apps.</strong><br>Save a local file or open your export in an installed application from the context menu.</p>
 
 <p align="center"><a href="https://github.com/4FusionLab/ExporTo/releases/latest">Download ExporTo</a> · <a href="README.ru.md">Русский</a> · <a href="https://github.com/4FusionLab/ExporTo/issues">Report a problem</a></p>
